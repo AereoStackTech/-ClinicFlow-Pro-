@@ -1,0 +1,6 @@
+{
+  "name": "MedFlow ClinicOS",
+  "description": "Independent Full-Stack Medical SaaS & Clinic Booking Concept by AereoStack — Cloud clinic operations, conflict-free appointment booking with QR tickets, 4-role RBAC dashboard, and bilingual AR/EN patient portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

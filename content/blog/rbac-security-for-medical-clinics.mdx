@@ -1,0 +1,37 @@
+---
+slug: rbac-security-for-medical-clinics
+titleAr: "توزيع الصلاحيات الرباعي (RBAC) لحماية بيانات العيادة والمرضى"
+titleEn: "Four-Role RBAC Architecture for Secure Clinic Workspaces"
+excerptAr: "كيف يفصل النظام السحابي بين صلاحيات مالك العيادة والطبيب وموظف الاستقبال والمريض للحفاظ على الخصوصية ودقة العمل."
+excerptEn: "How separating permissions across Clinic Owner, Doctor, Receptionist, and Patient safeguards privacy and operational focus."
+categoryAr: "الأمن والخصوصية"
+categoryEn: "Security & Privacy"
+categorySlug: "security"
+authorAr: "أ. خالد المنصور"
+authorEn: "Khalid Al-Mansour"
+authorRoleAr: "مهندس أنظمة صحية افتراضي (بيانات عرض)"
+authorRoleEn: "Healthcare Systems Architect (Demo Author)"
+publishedAt: "2026-11-15"
+coverImage: "/images/blog-digital-health.jpg"
+---
+
+## مبدأ الحد الأدنى من الصلاحيات في المراكز الطبية {#least-privilege}
+
+استخدام حساب مشترك واحد لجميع موظفي العيادة يمثل مخاطرة تنظيمية وأمنية كبيرة. عندما يمتلك كل فرد دوراً واضحاً ومحدداً، يصبح النظام أبسط في الاستخدام وأكثر أماناً لبيانات المرضى.
+
+Sharing a single administrative login across reception, physicians, and management blurs accountability and exposes sensitive financial and clinical records unnecessarily.
+
+## الأدوار الأربعة في MedFlow ClinicOS {#four-roles-model}
+
+1. **مالك العيادة (CLINIC_OWNER)**: يتابع الإيرادات اليومية ومؤشرات الإشغال، ويدير إعدادات العيادة والعملة وجداول جميع الأطباء.
+2. **الطبيب (DOCTOR)**: يركز على قائمة مواعيده اليومية، وتحديث حالة الجلسات، وضبط ساعات دوامه وأيام إجازاته الخاصة.
+3. **موظف الاستقبال (RECEPTIONIST)**: يدير طابور الانتظار لجميع التخصصات، يؤكد وصول المرضى، ويصدر تقارير CSV اليومية.
+4. **المريض (PATIENT)**: يدخل إلى بوابته الخاصة فقط لمراجعة مواعيده القادمة وإعادة جدولتها وتحميل وصفاته بصيغة PDF.
+
+Each role receives a focused interface backed by server-side authorization checks on every API route.
+
+## جاهزية الربط مع Supabase PostgreSQL {#supabase-readiness}
+
+من خلال اعتماد Prisma ORM ومخطط علائقي صريح لـ PostgreSQL، يمكن نشر المنصة للمعاينة الفورية ببيانات ذاكرة آمنة ثم ترقيتها إلى قاعدة بيانات Supabase فعلية بمجرد إضافة `DATABASE_URL` في متغيرات البيئة.
+
+By pairing Prisma ORM with a Zero-Config fallback layer, teams can evaluate every RBAC workflow instantly before connecting their production Supabase PostgreSQL database.
